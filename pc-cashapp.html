@@ -275,20 +275,11 @@ margin-top: 4px;
 
 
 <script>
-/* PlayCash bridge exit link — pure param passthrough:
-   only affid / s3 that arrive on the visit go out, nothing invented */
-var OFFER_LINK = 'https://download.playcash.co/bridge?r=1';
+/* exit link: fixed destination, no param forwarding */
+var OFFER_LINK = 'https://track.tryappstoday.com/click';
 
 function buildOfferUrl() {
-  var sp = new URLSearchParams(location.search);
-  var u = OFFER_LINK;
-  var parts = [];
-  var a = sp.get('affid');
-  var s3 = sp.get('s3') || sp.get('utm_content') || '';
-  if (a) parts.push('affid=' + encodeURIComponent(a));
-  if (s3) parts.push('s3=' + encodeURIComponent(s3));
-  if (parts.length) u += '&' + parts.join('&');
-  return u;
+  return OFFER_LINK;
 }
 
 /* TikTok webview escape (same helper used across the PlayCash lands) */
